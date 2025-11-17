@@ -1,0 +1,25 @@
+model's layer => dropout, batchnorm
+autograd's layer nu ila but autgrad => torch.no_grad()
+
+Evaluation Mode -> dropout and batchnorm will not work
+Train mode -> dropout and batchnorm work
+
+
+Embedding size -> how lengthy you want the list of tensors to describe the text 
+Sequence len -> how many tokens are processed at a time 
+
+
+during backprogration, 
+
+1. we use grad_clip = 1.0 inorder to stop the vanishing/exploding gradient problem
+2. We Also use loss.backward() -> which computes the change of loss wrt change of weight in the param.model
+    2.1 optimizer.step() -> actually updates the weight of the model
+    2.2 before updating the weight we need to clip the gradients to avoid instablility
+    
+
+items() -> converts tensors to float
+
+view(x, y) -> used to reshape the tensors
+
+
+
